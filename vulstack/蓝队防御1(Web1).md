@@ -41,3 +41,54 @@
 # `python.exe -m pip install --upgrade pip` :先更新python
 # `pip install pyinstxtractor-ng` :安装pyinstxtractor-ng将exe解包
 # `pyinstxtractor-ng Kuang.exe` :解包PyInstaller打包的Python程序,提取出pyc文件
+
+
+
+# 1、攻击者的IP地址
+## 文件 :C:\phpstudy_pro\Extensions\Apache2.4.39\logs\access.log.1708905600
+## 筛选语句 :`awk '{print $1,$7}' access.log.1708905600  | sort | uniq -c | grep -v '::1' | grep '.php'
+`
+### 前提 :Nginx/Apache默认访问日志格式($1:客户端IP;$7:请求的URL路径)
+### awk :按列切割、提取日志文本
+### `awk '{print $1,$7}' access.log.1708905600` :读取日志文件,只输出第1列、第7列
+### `sort` :把输出内容按行排列,为uniq去重统计做准备
+### `uniq -c` :只对相邻重复行生效,统计'相同ip+请求路径'出现次数
+### `grep '.php'`
+![alt text](../img/image-38.png)
+## 可以知道攻击者ip地址是192.168.126.1,因为它访问了上万次
+
+## 筛选语句的改进 :`awk '{print $1,$7}' access.log.1708905600 | sort | uniq -c | grep -v '::1' | grep '\.php' | sort -nr`(高频请求放在最上面,找可疑访问)
+![alt text](../img/image-39.png)
+
+
+
+# 2、攻击者的shell密码
+## 从上面的日志中分析得到shell文件的路径`/content/plugins/tips/shell.php?888666=619`;但是我的没有这个文件,只有一个gif文件
+![alt text](../img/image-40.png)
+
+
+
+# 3、攻击者的隐藏账户名称
+## 去计算机管理(compmgmt.msc)查看,发现一个可疑账户hack168$
+![alt text](../img/image-41.png)
+
+
+
+# 4、攻击者挖矿程序的矿池域名
+## 先去任务管理器排查没有发现占用系统资源很高的程序;而在隐藏用户hack168$桌面发现kuang.exe
+![alt text](../img/image-42.png)
+## 下载pyinstxtractor-ng :`pip install pyinstxtractor-ng`
+![alt text](../img/image-44.png)
+## 提取pyc文件 :`pyinstxtractor-ng kuang.exe`后得到Kuang.exe_extracted文件
+![alt text](../img/image-45.png)
+![alt text](../img/image-46.png)
+## 安装反编译工具(uncompyle6);因为我的python版本太高了,这里选择用pycdc.exe(https://github.com/extremecoders-re/decompyle-builds/releases)
+![alt text](../img/image-43.png)
+## pycdc.exe下载完成后放到Kuang.exe_extracted文件夹里
+## 用cmd打开运行`pycdc.exe Kuang.pyc > main.py`后得到反编译文件main.py
+![alt text](../img/image-47.png)
+## 打开main.py后得到矿池域名 :http://wakuang.zhigongshanfang.top
+![alt text](../img/image-48.png)
+
+## 这里也可以用在线pyc反编译网站(https://tool.lu/pyc/)
+![alt text](../img/image-49.png)
