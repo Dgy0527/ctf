@@ -28,22 +28,6 @@
 
 
 
-# wmic(Windows Management Instrumentation Command-line) :Windows管理规范命令行工具 
-
-## `wmic useraccount get name,fullname,disabled` :查询系统中所有用户账户的用户名、全名以及是否被禁用的状态
-## 与`net user`的区别 :`net user`默认不显示以`$`结尾的隐藏账户
-
-## Powershell :`Get-LocalUser`、`Get-LocalUser | Select-Object Name, FullName, Enabled`
-
-
-
-# kuang.exe
-# `python.exe -m pip install --upgrade pip` :先更新python
-# `pip install pyinstxtractor-ng` :安装pyinstxtractor-ng将exe解包
-# `pyinstxtractor-ng Kuang.exe` :解包PyInstaller打包的Python程序,提取出pyc文件
-
-
-
 # 1、攻击者的IP地址
 ## 文件 :C:\phpstudy_pro\Extensions\Apache2.4.39\logs\access.log.1708905600
 ## 筛选语句 :`awk '{print $1,$7}' access.log.1708905600  | sort | uniq -c | grep -v '::1' | grep '.php'
@@ -72,6 +56,13 @@
 ## 去计算机管理(compmgmt.msc)查看,发现一个可疑账户hack168$
 ![alt text](../img/image-41.png)
 
+# wmic(Windows Management Instrumentation Command-line) :Windows管理规范命令行工具 
+
+## `wmic useraccount get name,fullname,disabled` :查询系统中所有用户账户的用户名、全名以及是否被禁用的状态
+## 与`net user`的区别 :`net user`默认不显示以`$`结尾的隐藏账户
+
+## Powershell :`Get-LocalUser`、`Get-LocalUser | Select-Object Name, FullName, Enabled`
+
 
 
 # 4、攻击者挖矿程序的矿池域名
@@ -85,10 +76,19 @@
 ## 安装反编译工具(uncompyle6);因为我的python版本太高了,这里选择用pycdc.exe(https://github.com/extremecoders-re/decompyle-builds/releases)
 ![alt text](../img/image-43.png)
 ## pycdc.exe下载完成后放到Kuang.exe_extracted文件夹里
-## 用cmd打开运行`pycdc.exe Kuang.pyc > main.py`后得到反编译文件main.py
+## 打开cmd运行`pycdc.exe Kuang.pyc > main.py`后反编译得到源码main.py
 ![alt text](../img/image-47.png)
 ## 打开main.py后得到矿池域名 :http://wakuang.zhigongshanfang.top
 ![alt text](../img/image-48.png)
 
 ## 这里也可以用在线pyc反编译网站(https://tool.lu/pyc/)
 ![alt text](../img/image-49.png)
+
+## Kuang.exe :是pyinstaller打包成的单文件exe
+## Kuang.exe_extracted :是pyinstxtractor-ng解包Pyinstallere打包的exe之后自动生成的文件夹
+## Kuang.pyc :主程序字节码
+
+# kuang.exe
+# `python.exe -m pip install --upgrade pip` :先更新python
+# `pip install pyinstxtractor-ng` :安装pyinstxtractor-ng将exe解包
+# `pyinstxtractor-ng Kuang.exe` :解包PyInstaller打包的Python程序,提取出pyc文件
