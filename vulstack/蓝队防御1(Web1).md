@@ -98,6 +98,10 @@ class C{public function __invoke($p) {eval($p."");}}
 # 4、攻击者挖矿程序的矿池域名
 ## 先去任务管理器排查没有发现占用系统资源很高的程序;而在隐藏用户hack168$桌面发现kuang.exe
 ![alt text](../img/image-42.png)
+## 搜索相关信息,字符串中出现了zETH、eTh、BTC等,说明与以太坊或比特币相关的挖矿行为
+![alt text](../img/image-50.png)
+![alt text](../img-2/image-1.png)
+![alt text](../img-2/image-2.png)
 ## 下载pyinstxtractor-ng :`pip install pyinstxtractor-ng`
 ![alt text](../img/image-44.png)
 ## 提取pyc文件 :`pyinstxtractor-ng kuang.exe`后得到Kuang.exe_extracted文件
