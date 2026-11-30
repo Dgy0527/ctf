@@ -99,9 +99,19 @@ class C{public function __invoke($p) {eval($p."");}}
 ## 先去任务管理器排查没有发现占用系统资源很高的程序;而在隐藏用户hack168$桌面发现kuang.exe
 ![alt text](../img/image-42.png)
 ## 搜索相关信息,字符串中出现了zETH、eTh、BTC等,说明与以太坊或比特币相关的挖矿行为
+### `file Kuang.exe`
 ![alt text](../img/image-50.png)
+### `cat Kuang.exe | python -c "import sys,re;print('\n',join(re.findall(r'[ -~]{4,}',sys.stdin.buffer.read().decode('latin-1'))))" | grep -Ei "stratum|pool|wth|btc|wallet|miner"`
 ![alt text](../img-2/image-1.png)
+### `cat Kuang.exe | python -c "import sys,re;print('\n',join(re.findall(r'[ -~]{4,}',sys.stdin.buffer.read().decode('latin-1'))))" | grep -Ei "pool|mine|hash|stratum|eth|btc" | grep "\."`
 ![alt text](../img-2/image-2.png)
+## 也可以将Kuang.exe放到kali里面分析(上面的命令是在windows的git里面的)
+### `file Kuang.exe`
+![alt text](../img-2/image-3.png)
+### `strings Kuang.exe | grep -Ei "stratum|pool|eth|btc|wallet|miner"`
+![alt text](../img-2/image-4.png)
+### `strings Kuang.exe | grep -Ei "pool|mine|hash|stratum|eth|btc" | grep "\."` 
+![alt text](../img-2/image-5.png)
 ## 下载pyinstxtractor-ng :`pip install pyinstxtractor-ng`
 ![alt text](../img/image-44.png)
 ## 提取pyc文件 :`pyinstxtractor-ng kuang.exe`后得到Kuang.exe_extracted文件
@@ -122,7 +132,24 @@ class C{public function __invoke($p) {eval($p."");}}
 ## Kuang.exe_extracted :是pyinstxtractor-ng解包Pyinstallere打包的exe之后自动生成的文件夹
 ## Kuang.pyc :主程序字节码
 
+
+
 # kuang.exe
 # `python.exe -m pip install --upgrade pip` :先更新python
 # `pip install pyinstxtractor-ng` :安装pyinstxtractor-ng将exe解包
 # `pyinstxtractor-ng Kuang.exe` :解包PyInstaller打包的Python程序,提取出pyc文件
+
+
+
+# 用kali下载pyinstxtractor.py来对这个Kuang.exe程序解包、反编译
+## `wget https://raw.githubusercontent.com/extremecoders-re/pyinstxtractor/master/pyinstxtractor.py`
+![alt text](../img-2/image-6.png)
+## `python3 pyinstxtractor.py Kuang.exe`
+![alt text](../img-2/image-7.png)
+![alt text](../img-2/image-8.png)
+## `git clone https://github.com/zrax/pycdc.git`
+![alt text](../img-2/image-9.png)
+## `cd pycdc && cmake . && make` :编译
+![alt text](../img-2/image-10.png)
+## `./pycdc ../Kuang.exe` :编译完成后,使用pycdc反编译提取出主文件
+![alt text](../img-2/image-11.png)
