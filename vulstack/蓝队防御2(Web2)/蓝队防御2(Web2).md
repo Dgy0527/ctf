@@ -203,6 +203,9 @@ LogonType=10 :远程桌面登录
 ## 将out文件夹里生成的csv文件用excel打开,或者直接丢给ai分析
 ![alt text](../../img-2/image-23.png)
 ![alt text](../../img-2/image-22.png)
+## (2)hayabusa
+
+
 
 # CSV(Comma-Separated Values) :逗号分隔值文件
 ## 纯文本文件,只有一张表,无样式;一行代表一条数据,不同字段之间用逗号隔开;通用性极强,EvtxECmd、sqlmap、各种安全工具导出报表基本都是csv
@@ -212,8 +215,30 @@ LogonType=10 :远程桌面登录
 # EZ Tools(https://ericzimmerman.github.io/)
 ## EvtxECmd :解析、提取原始日志字段,输出干净表格,偏向取证整理
 
-# `.evtx(Windows Event Log File)` :Windows的事件日志二进制文件后缀
+
+
+# `.evtx(Windows Event Log File)` 
+## Windows的事件日志二进制文件后缀
 ## 常见evtx日志文件(默认系统存放路径 :`C:\Windows\System32\winevt\Logs`)
 ## `Security.evtx` :安全日志、权限变更、账号操作等安全审计事件
 ## `System.evtx` :系统日志(开机、关机、服务启停、驱动报错)
 ## `Application.evtx` :应用程序日志(软件报错、程序事件)
+
+
+
+# frp(Fast Reverse Proxy) 
+## 开源内网穿透/方向代理工具;go语言开发,分为frps(服务端)、frpc(客户端)
+
+
+
+# Powershell取证日志分析常用命令
+## `Get-WinEvent -LogName Security` :查看本机安全日志(管理员权限)
+## `Get-WinEvent -LogName Security -MaxEvents 50` :只读取最新50条
+## `Get-WinEvent -Path "导出的evtx文件所在的路径"` :读取外部导出的evtx文件
+## 日志事件ID
+![alt text](../../img-2/image-24.png)
+
+## 配套取证辅助命令(和日志联动)
+## `Get-Process` :查看进程4688日志核对现在存活恶意进程
+## `Get-NetTCPConnection` :查看网络连接(查frp出站连接)
+## `Get-ScheduledTask` :查看计划任务(持久化后门)
