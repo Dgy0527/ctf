@@ -1,0 +1,32 @@
+1、
+Get-WinEvent -FilterHashtable @{LogName='Security';Id=4624} | ForEach-Object {
+    $xml = [xml]$_.ToXml()
+    $ns = New-Object System.Xml.XmlNamespaceManager($xml.NameTable)
+    $ns.AddNamespace("ns", "http://schemas.microsoft.com/win/2004/08/events/event")
+    $loginType = $xml.SelectSingleNode("//ns:Data[@Name='LogonType']", $ns).InnerText
+    $accName = $xml.SelectSingleNode("//ns:Data[@Name='TargetUserName']", $ns).InnerText
+    $ip = $xml.SelectSingleNode("//ns:Data[@Name='IpAddress']", $ns).InnerText
+    [PSCustomObject]@{
+        Time = $_.TimeCreated
+        User = $accName
+        LogonType = $loginType
+        SourceIP = $ip
+    }
+} | where-Object {$_.LogonType -eq 3} | sort-Object Time
+
+2、
+Get-WinEvent -FilterHashtable @{LogName='Security';Id=4624} | ForEach-Object {
+    $xml = [xml]$_.ToXml()
+    $ns = New-Object System.Xml.XmlNamespaceManager($xml.NameTable)
+    $ns.AddNamespace("ns", "http://schemas.microsoft.com/win/2004/08/events/event")
+    $loginType = $xml.SelectSingleNode("//ns:Data[@Name='LogonType']", $ns).InnerText
+    $accName = $xml.SelectSingleNode("//ns:Data[@Name='TargetUserName']", $ns).InnerText
+    $ip = $xml.SelectSingleNode("//ns:Data[@Name='IpAddress']", $ns).InnerText
+    [PSCustomObject]@{
+        Time = $_.TimeCreated
+        User = $accName
+        LogonType = $loginType
+        SourceIP = $ip
+    }
+} | where-Object {$_.LogonType -eq 3} | sort-Object Time -Descending | Export-Csv -Encoding UTF8 .\login_result.csv -NoTypeInformation
+
