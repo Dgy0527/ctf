@@ -87,7 +87,8 @@ Get-WinEvent -FilterHashtable @{LogName='Security';Id=4624} | ForEach-Object {
 
 
 # 2、Webshell文件
-## 文件 :`C:\phpstudy_pro\WWW\system.php`
+## 从上面的access.log里可以知道上传了一个`system.php`文件
+## `C:\phpstudy_pro\WWW\system.php`
 ```
 <?php
 @session_start();
