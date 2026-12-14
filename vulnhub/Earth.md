@@ -162,7 +162,7 @@
 
 
 
-# dirsearch、gobuster、dirb
+# 页面目录扫描工具 :dirsearch、gobuster、dirb、feroxbuster(Rust写的)、wfuzz
 
 # `nmap -A`
 
