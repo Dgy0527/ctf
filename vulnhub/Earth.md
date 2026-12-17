@@ -69,6 +69,7 @@
 ## `ffuf -w /usr/share/seclists/Didcovery/Web-Content/web-extensions.txt -u https://terratest.earth.local/testingnotesFUZZ`(这里用`FUZZ`而不是`.FUZZ`是因为这个字典里面是`.xxx`的形式)
 ### -w :字典路径
 ### -u :目标URL,里面写FUZZ来占位
+## seclists字典的安装
 ![alt text](../img-3/image-6.png)
 ![alt text](../img-3/image-7.png)
 ![alt text](../img-3/image-5.png)
@@ -84,6 +85,7 @@
 ## -s(--silent) :静默模式,不输出进度条、错误提示等杂项信息,只处理数据
 ## -o :将服务器返回的网页响应内容保存到本地文件page.html,不在终端打印网页源码
 ![alt text](../img-3/image-9.png)
+## 利用24012开头的那行数字来写脚本
 ![alt text](../img-3/image-10.png)
 ## 编写脚本XOR2.py
 ![alt text](../img-3/image-12.png)
@@ -172,7 +174,7 @@
 # XOR
 
 # ffuf(Fuzz Faster U Fool)
-## Go语言写的告诉wen模糊爆破工具,FUZZ是占位符,字典里的每个词会替换FUuzz去发包,可以扫目录、文件、参数、Header、子域名
+## Go语言写的告诉web模糊爆破工具,FUZZ是占位符,字典里的每个词会替换FUuzz去发包,可以扫目录、文件、参数、Header、子域名
 
 # seclists字典
 ## OWASP维护的安全字典大合集,ffuf、gobuster、hydra爆破用
@@ -201,3 +203,16 @@
 ## Linux下系统调用跟踪工具,程序运行后,他会打印程序和内核之间所有交互动作(打开文件、读、写、执行名令、创建进程、网络连接等)
 ## `strace ./程序名`
 ## `strace -o 文件 ./程序名`
+
+
+
+# 考点
+## (1)/etc/hosts文件的配置 :ip <=> 域名
+## (2)网页目录扫描工具的使用 :dirb、gobuster、dirsearch
+## (3)敏感文件泄露(testingnotes.*) :fuff爆破文件格式
+## (4)XOR反推 :如果A(1)异或B(0)得到C(1),同理C(1)异或B(0)得到A(1);逐位比较,相同为0,不同为1
+## (5)远程连接的kali命令 :用base64绕过
+## (6)交互式shell
+## (7)/usr/bin/reset_root :SUID提权
+## (8)Linux命令 :find、strings、strace
+## (9)爆破字典 :seclists字典
