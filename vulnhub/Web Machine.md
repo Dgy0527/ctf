@@ -66,3 +66,9 @@
 ![alt text](../img-4/image-14.png)
 ## 猜测是哈希加密,用cmd5解密得到admin
 ![alt text](../img-4/image-15.png)
+## 猜测有管理员admin的路由,这里访问了/enter_network/admin.php,但是显示只有admin的身份才可以
+![alt text](../img-4/image-17.png)
+## 抓包
+![alt text](../img-4/image-18.png)
+## 改为`role=admin`,再重放,得到flag另一半,但是不知道是不是完整flag
+![alt text](../img-4/image-16.png)
