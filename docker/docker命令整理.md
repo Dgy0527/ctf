@@ -51,6 +51,4 @@
 
 # docker system df:查看磁盘占用
 
-# docker system prung -a:一键清理所有停止的容器、未使用的网络和悬空镜像
-
 # docker stop $(docker ps -q) :一次性关闭所有启动的容器
