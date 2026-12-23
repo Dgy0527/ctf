@@ -1,15 +1,6 @@
-# GET请求
+# GET包
 
-## 
-
-
-
-
-
-
-
-# POST包(repeater重放)
-## 
+# POST包(repeater重放时修改)
 
 ## 1、表单格式(x--www-form-urlencoded,最常用的登录包)
 ## 传统HTML表单提交,默认编码方式
@@ -29,7 +20,7 @@ username=admin&password=123456
 ```
 POST /api/login HTTP/1.1
 Host: 192.168.254.145
-Connect-Type: application/json
+Content-Type: application/json
 Content-Length: 42
 
 {"username":"admin","password":"123456"}
@@ -40,4 +31,11 @@ Content-Length: 42
 POST /upload HTTP/1.1
 HOST: 192.168.254.145
 Content-Type: multipart/form-data; boundary=----WebKitFormBoundaryABC123
+
+------WebKitFormBoundaryABC123
+Content-Disposition: form-data; name="file"; filename="1.txt"
+Content-Type: text/plain
+
+<?php phpinfo();?>
+------WebKitFormBoundaryABC123--
 ```
